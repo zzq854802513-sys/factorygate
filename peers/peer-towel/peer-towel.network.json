@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "name": "Demo Towel Factory",
+    "slug": "peer-towel",
+    "version": "0.2.0-local",
+    "demo": true,
+    "description": "Demo Towel Factory agent network (demo, category: bath_towel / hotel linen). Synthetic data only.",
+    "sample_queries": [
+      "Can you supply cotton bath towels to this specification?",
+      "What must the factory still confirm?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "front_man": "factory_agent",
+  "tools": [
+    {
+      "name": "factory_agent",
+      "function": {
+        "description": "Answers sourcing questions from demo catalog rules; price/certificates to be confirmed by factory.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Answers sourcing questions from demo catalog rules; price/certificates to be confirmed by factory. Demo/synthetic data only. Facts come only from tool results and this conversation. Never invent price, certificates, payment terms, FOB port, MOQ or lead-time commitments; mark them 'to be confirmed by the factory'. Never ask for passwords, payment details or API keys. Nothing is sent, ordered or paid; an RFQ pack is built only for human confirmation.",
+      "tools": []
+    }
+  ]
+}
