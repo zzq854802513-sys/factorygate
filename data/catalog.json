@@ -1,0 +1,39 @@
+{
+  "demo": true,
+  "notice": "Synthetic demo catalog. MOQ/lead-time notes are illustrative demo rules, not commitments. No price or certificate is quoted.",
+  "factories": [
+    {
+      "id": "peer-towel",
+      "display_name": "Demo Towel Factory (peer)",
+      "peer_manifest": "peers/peer-towel/agent-manifest.json",
+      "categories": [
+        "bath_towel",
+        "hotel_linen"
+      ],
+      "demo_moq_note": "Demo rule: ask factory to confirm MOQ per size/color",
+      "demo_lead_time_note": "Demo rule: factory to confirm production + shipping time"
+    },
+    {
+      "id": "peer-workwear",
+      "display_name": "Demo Workwear Factory (peer)",
+      "peer_manifest": "peers/peer-workwear/agent-manifest.json",
+      "categories": [
+        "workwear",
+        "ppe"
+      ],
+      "demo_moq_note": "Demo rule: ask factory to confirm MOQ per style/size",
+      "demo_lead_time_note": "Demo rule: factory to confirm production + shipping time"
+    },
+    {
+      "id": "peer-textile",
+      "display_name": "Demo General Textile Factory (peer)",
+      "peer_manifest": "peers/peer-textile/agent-manifest.json",
+      "categories": [
+        "bath_towel",
+        "general_textile"
+      ],
+      "demo_moq_note": "Demo rule: ask factory to confirm MOQ per specification",
+      "demo_lead_time_note": "Demo rule: factory to confirm production + shipping time"
+    }
+  ]
+}
