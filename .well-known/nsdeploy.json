@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "factorygate",
+      "front_man": "front_man",
+      "aliases": [
+        "factorygate",
+        "front_man"
+      ],
+      "url": "factorygate"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
