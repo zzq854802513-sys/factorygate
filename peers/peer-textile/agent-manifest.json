@@ -1,0 +1,76 @@
+{
+  "brand": "Demo General Textile Factory Assistant",
+  "networks": [
+    {
+      "name": "peer-textile",
+      "front_man": "factory_agent",
+      "hocon": "./peer-textile.network.json",
+      "description": "Demo General Textile Factory demo peer network (bath towel / general textile). Synthetic data; price and certificates to be confirmed by the factory.",
+      "tags": [
+        "agentified-website",
+        "b2b-sourcing",
+        "demo"
+      ],
+      "sample_queries": [
+        "Can you supply cotton bath towels to this specification?",
+        "What must the factory still confirm?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Demo peers are co-bundled same-origin subpaths; no third-party origin is contacted. Cross-origin peers require consent card + allowed_peers entry before use.",
+    "consent_required_before_contact": true,
+    "minimum_data_only": true,
+    "never_share": [
+      "api_keys",
+      "contact_details"
+    ],
+    "human_confirmation_before_sending": true
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "peer-textile",
+    "front_man": "factory_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c81"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "peer-textile",
+        "front_man": "factory_agent",
+        "aliases": [
+          "peer-textile",
+          "factory_agent"
+        ],
+        "url": "peer-textile"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "demo": true,
+  "demo_notice": "Synthetic demo data only. No real price, certificate, MOQ commitment or lead-time commitment is quoted."
+}
