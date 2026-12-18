@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FactoryGate — Open Agentic Sourcing for SME Factories (Demo)</title>
+<meta name="description" content="Open agentic B2B sourcing demo: buyer agents send structured RFQs to SME factory agent networks in the browser. Demo data only.">
+<link rel="stylesheet" href="styles.css">
+<link rel="agent-manifest" href="agent-manifest.json">
+</head>
+<body>
+<header>
+  <span class="badge">DEMO / SYNTHETIC DATA</span>
+  <h1 data-project-name>FactoryGate</h1>
+  <p data-project-tagline>Open Agentic Sourcing for SME Factories</p>
+  <p>A buyer agent turns a sourcing request into a structured spec, asks demo factory peer networks (with your consent), checks honesty/compliance boundaries, and builds an RFQ pack for human confirmation. No order is placed and nothing is sent.</p>
+  <p class="muted" style="color:#cfe0ee">Mode: <strong id="modeLabel">Zero-Key Demo Mode</strong> · Runtime: <code>runtime/index.js</code> (official browser runtime) · Manifest: <a style="color:#ffd166" href="agent-manifest.json">agent-manifest.json</a> · Network: <a style="color:#ffd166" href="factorygate.network.json">factorygate.network.json</a></p>
+</header>
+<main>
+  <section class="card warn"><strong>Honesty boundary:</strong> <span id="demoNotice"></span> Prices and certificates are never invented here — they are marked “to be confirmed by the factory”.</section>
+
+  <section class="card">
+    <h2>1. Describe what you need</h2>
+    <label>Preset scenario
+      <select id="preset">
+        <option value="en">English — hotel bath towels</option>
+        <option value="ar">Arabic example — bath towels</option>
+        <option value="ru">Russian example — bath towels</option>
+        <option value="ko">Korean example — bath towels</option>
+      </select>
+    </label>
+    <label>Your sourcing request
+      <textarea id="request" rows="4"></textarea>
+    </label>
+    <button id="normalizeBtn">Normalize spec</button>
+    <button id="resetBtn" class="secondary">Reset</button>
+    <h3>Structured spec</h3>
+    <div id="specOut" class="muted">Not normalized yet.</div>
+  </section>
+
+  <section class="card">
+    <h2>Agent network</h2>
+    <div class="grid" id="agents"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Ask demo factory peers</h2>
+    <p class="muted">Cross-site calls require consent. Only the structured spec (minimum data) would be shared — no contact details, no API key.</p>
+    <button id="askPeersBtn" disabled>Review consent &amp; ask 3 demo peers</button>
+    <div id="compareOut" style="margin-top:14px" class="muted">No peer responses yet.</div>
+  </section>
+
+  <section class="card">
+    <h2>3. Compliance check &amp; RFQ pack</h2>
+    <div id="complianceOut" class="muted">Runs after peer responses.</div>
+    <label style="display:block;margin:12px 0"><input type="checkbox" id="humanConfirm" style="width:auto"> I confirm this RFQ pack is for review only. Sending / ordering would require separate human approval.</label>
+    <button id="buildRfqBtn" disabled>Build RFQ pack (JSON)</button>
+    <button id="downloadBtn" class="secondary" disabled>Download RFQ JSON</button>
+    <button id="printBtn" class="secondary">Print view</button>
+    <pre id="rfqOut" aria-live="polite">// RFQ pack will appear here</pre>
+  </section>
+
+  <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask FactoryGate</h2>
+    <p>Chat with the FactoryGate agent network: structure a sourcing request, compare the demo factories, and build an RFQ pack for human confirmation. Demo/synthetic data only — no real price or certificate is quoted, and nothing is sent, ordered or paid.</p>
+    <p class="muted">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. The zero-key demo above works without a key.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Negotiation timeline</h2>
+    <ol id="timeline"></ol>
+  </section>
+</main>
+<footer><span data-project-name>FactoryGate</span> Demo data only · No real inquiry is sent from this page.</footer>
+
+<dialog id="consentDialog">
+  <h3>Consent to contact demo peers</h3>
+  <p>The following demo peer networks would receive only the structured spec:</p>
+  <ul id="consentPeers"></ul>
+  <p class="muted">Not shared: your name, contact details, API key, or free-text beyond the spec fields.</p>
+  <button id="consentYes">Consent &amp; continue</button>
+  <button id="consentNo" class="secondary">Cancel</button>
+</dialog>
+
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>
