@@ -23,7 +23,7 @@ async function init(){
     const network = await fetch("factorygate.network.json").then(r=>r.json());
     catalog = await fetch("data/catalog.json").then(r=>r.json());
     $("agents").innerHTML = network.tools.map(t =>
-      `<div class="agent"><b>${t.name}</b><span class="muted">${t.function.description}</span></div>`).join("");
+      `<div class="agent"><b>${t.name}</b><span class="muted">${t.function?.description || "Website tool"}</span></div>`).join("");
     log("Loaded network ("+network.tools.length+" agents). Zero-Key Demo Mode active; assistant below uses the official browser runtime with your own key.");
   } catch(e){ log("Runtime load failed (open via local server, not file://): "+e.message); }
 }
