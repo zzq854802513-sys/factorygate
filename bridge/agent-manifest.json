@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "factorygate"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
